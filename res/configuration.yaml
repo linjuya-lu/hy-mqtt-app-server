@@ -1,0 +1,52 @@
+Writable:
+  LogLevel: "INFO"
+
+  StoreAndForward:
+    Enabled: false
+
+  Pipeline:
+    ExecutionOrder: "Transform, MQTTExport"
+    TargetType: "event"
+
+    Functions:
+      Transform:
+        Parameters:
+          type: "json"
+      MQTTExport:
+        Parameters:
+          BrokerAddress: "tcp://localhost:1883"
+          Topic: "edgex/data"
+          ClientId: "edgex-exporter"
+          QOS: "1"
+          AuthMode: "none"
+          AutoReconnect: "true"
+          SecretName: "mqtt"
+
+  Telemetry:
+    Interval: "0s"
+
+  InsecureSecrets:
+    mqtt:
+      SecretName: "mqtt"
+      SecretData:
+        username: ""
+        password: ""
+        cacert: ""
+        clientcert: ""
+        clientkey: ""
+
+Service:
+  Host: "localhost"
+  Port: 59706
+  StartupMsg: "app-edgex-to-mqtt has Started"
+
+MessageBus:
+  Disabled: false
+  Type: "redis"
+  Protocol: "redis"
+  Host: "localhost"
+  Port: 6379
+  AuthMode: "none"
+
+Trigger:
+  Type: "edgex-messagebus"

@@ -40,3 +40,19 @@ Please refer to the EdgeX Foundry [versioning policy](https://wiki.edgexfoundry.
 
 Please refer to the EdgeX Foundry [LTS policy](https://wiki.edgexfoundry.org/pages/viewpage.action?pageId=69173332#LongTermSupport(v2)-LTS) for information on support of EdgeX releases. The EdgeX community does not offer support on any non-LTS release outside of the latest release.
 
+
+
+docker run -d --name emqx \
+  -p 1883:1883 \
+  -p 8083:8083 \
+  -p 18083:18083 \
+  emqx/emqx
+
+mqtt
+admin
+admin123
+
+http://localhost:18083
+
+
+mosquitto_sub -h localhost -t edgex/data -v
