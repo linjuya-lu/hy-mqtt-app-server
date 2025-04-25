@@ -14,7 +14,7 @@ Writable:
           type: "json"
       MQTTExport:
         Parameters:
-          BrokerAddress: "tcp://localhost:1883"
+          BrokerAddress: "tcp://172.16.19.54:1883"
           Topic: "edgex/data"
           ClientId: "edgex-exporter"
           QOS: "1"

@@ -41,6 +41,7 @@ Please refer to the EdgeX Foundry [versioning policy](https://wiki.edgexfoundry.
 Please refer to the EdgeX Foundry [LTS policy](https://wiki.edgexfoundry.org/pages/viewpage.action?pageId=69173332#LongTermSupport(v2)-LTS) for information on support of EdgeX releases. The EdgeX community does not offer support on any non-LTS release outside of the latest release.
 
 
+docker start emqx
 
 docker run -d --name emqx \
   -p 1883:1883 \
